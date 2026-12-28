@@ -36,6 +36,7 @@ import com.tored.bridgelauncher.services.system.BridgeLauncherBroadcastReceiver
 import com.tored.bridgelauncher.services.system.BridgeLauncherDeviceAdminReceiver
 import com.tored.bridgelauncher.services.system.ScreenOffReceiver
 import com.tored.bridgelauncher.services.uimode.SystemUIModeHolder
+import com.tored.bridgelauncher.services.widgets.CoverWidgets
 import com.tored.bridgelauncher.services.windowinsetsholder.WindowInsetsHolder
 
 private const val TAG = "Application"
@@ -234,5 +235,6 @@ class BridgeLauncherApplication : Application()
         services.calendarHolder.startObservingIfPossible()
         services.contactsHolder.startObservingIfPossible()
         services.bridgeToJSInterface.startup()
+        CoverWidgets.follow(this)
     }
 }

@@ -4,4 +4,8 @@
     <string name="accessibility_service_desc">Enable to be able to allow projects to lock the screen.</string>
     <string name="accessibility_service_label">Bridge Launcher Accessibility Service</string>
     <string name="qs_tile_label">Bridge Menu</string>
+    <string name="cover_music_label">Música iOS 6</string>
+    <string name="cover_clock_label">Reloj iOS 6</string>
+    <string name="cover_battery_label">Batería iOS 6</string>
+    <string name="cover_calendar_label">Calendario iOS 6</string>
 </resources>

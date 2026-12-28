@@ -172,6 +172,83 @@
 
         </service>
 
+        <!-- widgets of the cover screen of Galaxy Z Flip phones -->
+        <receiver
+            android:name=".services.widgets.MusicWidget"
+            android:exported="true"
+            android:label="@string/cover_music_label">
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cover_music" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+
+        </receiver>
+
+        <receiver
+            android:name=".services.widgets.ClockWidget"
+            android:exported="true"
+            android:label="@string/cover_clock_label">
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cover_clock" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+
+        </receiver>
+
+        <receiver
+            android:name=".services.widgets.BatteryWidget"
+            android:exported="true"
+            android:label="@string/cover_battery_label">
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cover_battery" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+
+        </receiver>
+
+        <receiver
+            android:name=".services.widgets.CalendarWidget"
+            android:exported="true"
+            android:label="@string/cover_calendar_label">
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cover_calendar" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+
+        </receiver>
+
+        <receiver
+            android:name=".services.widgets.CoverWidgetActionReceiver"
+            android:exported="false" />
+
         <receiver
             android:name=".services.system.BridgeLauncherDeviceAdminReceiver"
             android:description="@string/device_admin_prompt_desc"
