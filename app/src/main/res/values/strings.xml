@@ -8,4 +8,6 @@
     <string name="cover_clock_label">Reloj iOS 6</string>
     <string name="cover_battery_label">Batería iOS 6</string>
     <string name="cover_calendar_label">Calendario iOS 6</string>
+    <string name="cover_controls_label">Controles iOS 6</string>
+    <string name="cover_timer_label">Temporizador iOS 6</string>
 </resources>

@@ -9,6 +9,7 @@ import com.tored.bridgelauncher.BridgeLauncherApplication
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 
 /** Redraws the cover widgets when what they show changes, while Bridge runs. */
@@ -23,6 +24,12 @@ object CoverWidgets
 
         scope.launch { services.alarmHolder.nextAlarm.collect { ClockWidget().refresh(context) } }
         scope.launch { services.calendarHolder.changes.collect { CalendarWidget().refresh(context) } }
+
+        val settings = services.quickSettingsHolder
+        scope.launch {
+            merge(settings.isFlashlightOn, settings.ringerMode, settings.musicVolume)
+                .collect { ControlsWidget().refresh(context) }
+        }
 
         var battery: Pair<Int, Boolean>? = null
         listen(context, IntentFilter(Intent.ACTION_BATTERY_CHANGED)) {

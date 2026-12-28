@@ -56,6 +56,13 @@
     <!-- opening the clock app's alarm list (AlarmClock.ACTION_SHOW_ALARMS; normal permission) -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
 
+    <!-- the exact alarm of the cover screen's timer, and the notification to stop it -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+
     <!-- calendar events for the project (asked with Android's dialog) -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
 
@@ -239,6 +246,42 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/cover_calendar" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+
+        </receiver>
+
+        <receiver
+            android:name=".services.widgets.ControlsWidget"
+            android:exported="true"
+            android:label="@string/cover_controls_label">
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cover_controls" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+
+        </receiver>
+
+        <receiver
+            android:name=".services.widgets.TimerWidget"
+            android:exported="true"
+            android:label="@string/cover_timer_label">
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cover_timer" />
             <meta-data
                 android:name="com.samsung.android.appwidget.provider"
                 android:resource="@xml/cover_widget_samsung" />

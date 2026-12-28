@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/cover_controls_label"
+    android:initialLayout="@layout/cover_controls"
+    android:minWidth="352dp"
+    android:minHeight="339dp"
+    android:previewImage="@drawable/cover_preview_controls"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="keyguard" />

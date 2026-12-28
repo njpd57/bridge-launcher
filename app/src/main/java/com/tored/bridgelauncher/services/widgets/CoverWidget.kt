@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.widget.RemoteViews
 
 /**
@@ -16,7 +17,7 @@ abstract class CoverWidget : AppWidgetProvider()
 {
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray)
     {
-        appWidgetManager.updateAppWidget(appWidgetIds, draw(context))
+        update(context, appWidgetManager, appWidgetIds)
     }
 
     protected abstract fun draw(context: Context): RemoteViews
@@ -24,7 +25,20 @@ abstract class CoverWidget : AppWidgetProvider()
     fun refresh(context: Context)
     {
         val ids = idsOf(context)
-        if (ids.isNotEmpty()) AppWidgetManager.getInstance(context).updateAppWidget(ids, draw(context))
+        if (ids.isNotEmpty()) update(context, AppWidgetManager.getInstance(context), ids)
+    }
+
+    /** Bridge is the home screen: a widget that fails to draw mustn't take it down. */
+    private fun update(context: Context, manager: AppWidgetManager, ids: IntArray)
+    {
+        try
+        {
+            manager.updateAppWidget(ids, draw(context))
+        }
+        catch (ex: Exception)
+        {
+            Log.e("CoverWidgets", "Could not draw ${javaClass.simpleName}", ex)
+        }
     }
 
     fun idsOf(context: Context): IntArray =

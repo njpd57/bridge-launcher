@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/cover_background"
+    android:clipToOutline="true">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/cover_linen" />
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingLeft="14dp"
+    android:paddingRight="14dp"
+    android:paddingTop="20dp">
+<TextView android:id="@+id/cover_timer_title"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Temporizador"
+    android:textColor="#FFFFFF"
+    android:textSize="20sp"
+    android:textStyle="bold"
+    android:shadowColor="#000000"
+    android:shadowDy="-1"
+    android:shadowRadius="1" />
+<LinearLayout
+    android:id="@+id/cover_timer_presets"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="14dp"
+    android:orientation="vertical">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+<ImageButton
+    android:id="@+id/cover_timer_1"
+    android:layout_width="0dp"
+    android:layout_height="108dp"
+    android:background="@android:color/transparent"
+    android:contentDescription="1 minutos"
+    android:padding="0dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/cover_timer_1"
+    android:layout_weight="1" />
+<ImageButton
+    android:id="@+id/cover_timer_3"
+    android:layout_width="0dp"
+    android:layout_height="108dp"
+    android:background="@android:color/transparent"
+    android:contentDescription="3 minutos"
+    android:padding="0dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/cover_timer_3"
+    android:layout_weight="1" />
+</LinearLayout>
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:orientation="horizontal">
+<ImageButton
+    android:id="@+id/cover_timer_5"
+    android:layout_width="0dp"
+    android:layout_height="108dp"
+    android:background="@android:color/transparent"
+    android:contentDescription="5 minutos"
+    android:padding="0dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/cover_timer_5"
+    android:layout_weight="1" />
+<ImageButton
+    android:id="@+id/cover_timer_10"
+    android:layout_width="0dp"
+    android:layout_height="108dp"
+    android:background="@android:color/transparent"
+    android:contentDescription="10 minutos"
+    android:padding="0dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/cover_timer_10"
+    android:layout_weight="1" />
+</LinearLayout>
+</LinearLayout>
+<LinearLayout
+    android:id="@+id/cover_timer_running"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:visibility="gone">
+<Chronometer
+    android:id="@+id/cover_countdown"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="34dp"
+    android:layout_marginBottom="34dp"
+    android:fontFamily="sans-serif-light"
+    android:fontFeatureSettings="tnum"
+    android:textColor="#FFFFFF"
+    android:textSize="88sp" />
+<ImageButton
+    android:id="@+id/cover_timer_cancel"
+    android:layout_width="match_parent"
+    android:layout_height="66dp"
+    android:background="@android:color/transparent"
+    android:contentDescription="Cancelar"
+    android:padding="0dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/cover_timer_cancel" />
+</LinearLayout>
+<LinearLayout
+    android:id="@+id/cover_timer_ringing"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:visibility="gone">
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="¡Tiempo!"
+    android:textColor="#FFFFFF"
+    android:textSize="64sp"
+    android:textStyle="bold"
+    android:shadowColor="#000000"
+    android:shadowDy="-1"
+    android:shadowRadius="1"
+    android:layout_marginTop="46dp"
+    android:layout_marginBottom="50dp" />
+<ImageButton
+    android:id="@+id/cover_timer_stop"
+    android:layout_width="match_parent"
+    android:layout_height="66dp"
+    android:background="@android:color/transparent"
+    android:contentDescription="Detener"
+    android:padding="0dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/cover_timer_stop" />
+</LinearLayout>
+</LinearLayout>
+</FrameLayout>
