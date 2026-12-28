@@ -81,11 +81,11 @@ fun Context.tryLaunchApp(app: InstalledApp) = tryOrShowErrorToast { launchApp(ap
 fun Context.launchApp(app: InstalledApp) = launchApp(packageName)
 
 fun Context.tryLaunchApp(packageName: String) = tryOrShowErrorToast { launchApp(packageName) }
-fun Context.launchApp(packageName: String)
+fun Context.launchApp(packageName: String, flags: Int = 0)
 {
     val intent = packageManager.getLaunchIntentForPackage(packageName)
     if (intent != null)
-        startActivity(intent)
+        startActivity(intent.addFlags(flags))
     else
         throw Exception("Launch intent not found.")
 }

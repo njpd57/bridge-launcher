@@ -258,6 +258,17 @@ class JSToBridgeAPI(
     }
 
     /**
+     * Like [requestLaunchApp], with no transition: for projects that draw their own.
+     * (Some systems ignore custom animations but do honor having none.)
+     */
+    @JvmOverloads
+    @JavascriptInterface
+    fun requestLaunchAppInstantly(packageName: String, showToastIfFailed: Boolean = true): Boolean
+    {
+        return tryRunInHomescreenContext(showToastIfFailed) { launchApp(packageName, Intent.FLAG_ACTIVITY_NO_ANIMATION) }
+    }
+
+    /**
      * JSON `{ apps: [{ packageName, label, userSerial, profile, isPaused }] }`: the apps of every profile, the personal
      * one included. `profile` is `'personal'` or `'work'`; `userSerial` identifies the profile in the `…ProfileApp…` methods.
      */
