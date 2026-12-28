@@ -3,6 +3,8 @@ package com.tored.bridgelauncher.api2.server.endpoints
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import com.tored.bridgelauncher.api2.server.BridgeAPIEndpointAppsResponse
+import com.tored.bridgelauncher.api2.server.HTTPStatusCode
+import com.tored.bridgelauncher.api2.server.HttpResponseException
 import com.tored.bridgelauncher.api2.server.IBridgeServerEndpoint
 import com.tored.bridgelauncher.api2.server.jsonResponse
 import com.tored.bridgelauncher.services.apps.InstalledAppsHolder
@@ -12,7 +14,9 @@ class AppsEndpoint(private val _installedApps: InstalledAppsHolder) : IBridgeSer
 {
     override suspend fun handle(req: WebResourceRequest): WebResourceResponse
     {
-        _installedApps.awaitInitialLoad()
+        // projects take apps that are not on the list for uninstalled, so a partial one must not be served
+        if (!_installedApps.awaitInitialLoad())
+            throw HttpResponseException(HTTPStatusCode.ServiceUnavailable, "The apps are still loading. Try again.")
 
         return jsonResponse(
             Json.encodeToString(

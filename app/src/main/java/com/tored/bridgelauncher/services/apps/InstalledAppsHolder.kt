@@ -45,10 +45,11 @@ class InstalledAppsHolder(
     private val _packageNameToInstalledAppMap = mutableStateMapOf<String, InstalledApp>()
     val packageNameToInstalledAppMap = _packageNameToInstalledAppMap as Map<String, InstalledApp>
 
-    /** Waits (up to a few seconds) for the initial load, so a request made at startup doesn't get a partial list. */
-    suspend fun awaitInitialLoad()
+    /** Waits (up to a few seconds) for the initial load. Returns whether it finished: until then the list is partial. */
+    suspend fun awaitInitialLoad(): Boolean
     {
-        if (!_initialLoadingFinished.value) withTimeoutOrNull(5000L) { _initialLoadingFinished.first { it } }
+        return _initialLoadingFinished.value
+                || withTimeoutOrNull(5000L) { _initialLoadingFinished.first { it } } ?: false
     }
 
     // if extraBufferCapacity is not set to 1, tryEmit simply doesn't work
@@ -118,7 +119,17 @@ class InstalledAppsHolder(
             runBlocking {
                 coroutineScope {
                     appInfos.forEach {
-                        launch { addFromAppInfoIfLaunchable(it, isFromInitialLoad = true) }
+                        launch {
+                            // one app that can't be read (e.g. uninstalled meanwhile) must not stop the rest
+                            try
+                            {
+                                addFromAppInfoIfLaunchable(it, isFromInitialLoad = true)
+                            }
+                            catch (ex: Exception)
+                            {
+                                Log.e(TAG, "loadInstalledApps: could not load ${q(it.packageName)}", ex)
+                            }
+                        }
                     }
                 }
             }
