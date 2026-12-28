@@ -33,6 +33,7 @@ import com.tored.bridgelauncher.services.usage.UsageStatsHolder
 import com.tored.bridgelauncher.services.system.BridgeButtonQSTileService
 import com.tored.bridgelauncher.services.system.BridgeLauncherBroadcastReceiver
 import com.tored.bridgelauncher.services.system.BridgeLauncherDeviceAdminReceiver
+import com.tored.bridgelauncher.services.system.ScreenOffReceiver
 import com.tored.bridgelauncher.services.uimode.SystemUIModeHolder
 import com.tored.bridgelauncher.services.windowinsetsholder.WindowInsetsHolder
 
@@ -136,6 +137,7 @@ class BridgeLauncherApplication : Application()
             _contacts = contactsHolder,
             _profileApps = profileAppsHolder,
             _fileSaver = fileSaver,
+            _lifecycleEvents = lifecycleEventsHolder,
         )
 
         val bridgeServer = BridgeServer(
@@ -208,6 +210,12 @@ class BridgeLauncherApplication : Application()
             services.broadcastReceiver,
             BridgeLauncherBroadcastReceiver.intentFilter,
             ContextCompat.RECEIVER_EXPORTED,
+        )
+        ContextCompat.registerReceiver(
+            this,
+            ScreenOffReceiver(services.lifecycleEventsHolder),
+            ScreenOffReceiver.intentFilter,
+            ContextCompat.RECEIVER_NOT_EXPORTED,
         )
 
         services.iconPackCache.startup()

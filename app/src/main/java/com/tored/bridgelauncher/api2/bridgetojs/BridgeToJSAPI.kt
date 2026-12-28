@@ -9,6 +9,7 @@ import com.tored.bridgelauncher.api2.bridgetojs.events.apps.AppRemovedEvent
 import com.tored.bridgelauncher.api2.bridgetojs.events.lifecycle.AfterResumeEvent
 import com.tored.bridgelauncher.api2.bridgetojs.events.lifecycle.BeforePauseEvent
 import com.tored.bridgelauncher.api2.bridgetojs.events.lifecycle.NewIntentEvent
+import com.tored.bridgelauncher.api2.bridgetojs.events.lifecycle.ScreenTurnedOffEvent
 import com.tored.bridgelauncher.api2.bridgetojs.events.calendar.CalendarChangedEvent
 import com.tored.bridgelauncher.api2.bridgetojs.events.alarm.NextAlarmChangedEvent
 import com.tored.bridgelauncher.api2.bridgetojs.events.battery.BatteryChangedEvent
@@ -258,6 +259,7 @@ class BridgeToJSAPI(
             onCollect(homeScreenBeforePause) { BeforePauseEvent() }
             onCollect(homeScreenNewIntent) { NewIntentEvent() }
             onCollect(homeScreenAfterResume) { AfterResumeEvent() }
+            onCollect(screenTurnedOff) { ScreenTurnedOffEvent(it) }
         }
     }
 

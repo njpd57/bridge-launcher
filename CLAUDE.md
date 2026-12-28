@@ -9,6 +9,7 @@ The goal of this fork is to **add new API capabilities** needed by our web launc
 Everything below is on `main`, tested on the Flip5 and used by the web launcher (see its `FEATURES.md`). The Confluence page was updated to this status on 2026-09-28; keep it in sync when adding features.
 
 **Added to the JS API** (all in `JSToBridgeAPI.kt` / `BridgeToJSAPI.kt`, grouped by `// region`):
+- Screen off: event `screenTurnedOff` (epoch millis in `newValue`, from `ScreenOffReceiver`) and `getLastScreenOffTime()`, for the lock screen of [njpd57/ios6-launcher](https://github.com/njpd57/ios6-launcher).
 - Night mode: `getCanRequestSystemNightMode()` (alias of `getCanSetSystemNightMode()`, matching `Bridge.d.ts`).
 - Orientation: `getScreenOrientation`, `requestSetScreenOrientation('portrait' | 'unspecified')`, event `screenOrientationChanged`; also a checkbox in Bridge settings (Overlays).
 - `<input type="file">` opens Android's picker (`BridgeWebChromeClient.onShowFileChooser`, no JS method).

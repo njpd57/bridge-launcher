@@ -1,5 +1,6 @@
 package com.tored.bridgelauncher.api2.jstobridge
 
+import com.tored.bridgelauncher.services.lifecycleevents.LifecycleEventsHolder
 import android.Manifest
 import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
@@ -139,6 +140,7 @@ class JSToBridgeAPI(
     private val _contacts: ContactsHolder,
     private val _profileApps: ProfileAppsHolder,
     private val _fileSaver: FileSaver,
+    private val _lifecycleEvents: LifecycleEventsHolder,
 )
 {
     private val _scope = CoroutineScope(Dispatchers.Main)
@@ -202,6 +204,10 @@ class JSToBridgeAPI(
      */
     @JavascriptInterface
     fun getWindowInsetsSwapFixed() = true
+
+    /** When the screen last went off, in epoch millis, or 0. For pages that missed the `screenTurnedOff` event. */
+    @JavascriptInterface
+    fun getLastScreenOffTime(): Long = _lifecycleEvents.lastScreenOffTime
 
 
     @JavascriptInterface

@@ -17,6 +17,21 @@ class LifecycleEventsHolder
     private val _homeScreenAfterResume = Channel<Unit> {  }
     val homeScreenAfterResume = _homeScreenAfterResume.receiveAsFlow()
 
+    private val _screenTurnedOff = Channel<Long> {  }
+    val screenTurnedOff = _screenTurnedOff.receiveAsFlow()
+
+    /** Epoch millis of the last time the screen went off; 0 if it hasn't since Bridge started. */
+    @Volatile
+    var lastScreenOffTime = 0L
+        private set
+
+    fun notifyScreenTurnedOff()
+    {
+        Log.d(TAG, "notifyScreenTurnedOff")
+        lastScreenOffTime = System.currentTimeMillis()
+        _screenTurnedOff.trySend(lastScreenOffTime)
+    }
+
     fun notifyHomeScreenPaused()
     {
         Log.d(TAG, "notifyHomeScreenPaused")
