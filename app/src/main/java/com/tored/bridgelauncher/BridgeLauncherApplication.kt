@@ -16,6 +16,7 @@ import com.tored.bridgelauncher.services.alarm.AlarmHolder
 import com.tored.bridgelauncher.services.battery.BatteryHolder
 import com.tored.bridgelauncher.services.calendar.CalendarHolder
 import com.tored.bridgelauncher.services.connectivity.ConnectivityHolder
+import com.tored.bridgelauncher.services.calllog.CallLogHolder
 import com.tored.bridgelauncher.services.contacts.ContactsHolder
 import com.tored.bridgelauncher.services.devconsole.DevConsoleMessagesHolder
 import com.tored.bridgelauncher.services.displayshape.DisplayShapeHolder
@@ -92,6 +93,7 @@ class BridgeLauncherApplication : Application()
         val calendarHolder = CalendarHolder(this)
         val usageStatsHolder = UsageStatsHolder(this)
         val contactsHolder = ContactsHolder(this)
+        val callLogHolder = CallLogHolder(this)
         val batteryHolder = BatteryHolder(this)
         val alarmHolder = AlarmHolder(this)
         val fileSaver = FileSaver(this)
@@ -135,6 +137,7 @@ class BridgeLauncherApplication : Application()
             _perms = permsHolder,
             _usage = usageStatsHolder,
             _contacts = contactsHolder,
+            _callLog = callLogHolder,
             _profileApps = profileAppsHolder,
             _fileSaver = fileSaver,
             _lifecycleEvents = lifecycleEventsHolder,
@@ -150,6 +153,7 @@ class BridgeLauncherApplication : Application()
             _calendar = calendarHolder,
             _usage = usageStatsHolder,
             _contacts = contactsHolder,
+            _callLog = callLogHolder,
             _profileApps = profileAppsHolder,
         )
 

@@ -35,7 +35,9 @@ import com.tored.bridgelauncher.api2.server.endpoints.ProfileAppIconsEndpoint
 import com.tored.bridgelauncher.api2.server.endpoints.CalendarEventsEndpoint
 import com.tored.bridgelauncher.api2.server.endpoints.AppUsageEndpoint
 import com.tored.bridgelauncher.services.usage.UsageStatsHolder
+import com.tored.bridgelauncher.services.calllog.CallLogHolder
 import com.tored.bridgelauncher.services.contacts.ContactsHolder
+import com.tored.bridgelauncher.api2.server.endpoints.CallLogEndpoint
 import com.tored.bridgelauncher.api2.server.endpoints.ContactsEndpoint
 import com.tored.bridgelauncher.api2.server.endpoints.ContactPhotosEndpoint
 import com.tored.bridgelauncher.utils.startUsageAccessSettingsActivity
@@ -138,6 +140,7 @@ class JSToBridgeAPI(
     private val _perms: PermsHolder,
     private val _usage: UsageStatsHolder,
     private val _contacts: ContactsHolder,
+    private val _callLog: CallLogHolder,
     private val _profileApps: ProfileAppsHolder,
     private val _fileSaver: FileSaver,
     private val _lifecycleEvents: LifecycleEventsHolder,
@@ -877,6 +880,29 @@ class JSToBridgeAPI(
             startActivity(Intent(if (_contacts.canCall) Intent.ACTION_CALL else Intent.ACTION_DIAL, uri))
         }
     }
+
+    // endregion
+
+
+    // region call log
+
+    /** Whether Bridge may read the call history (READ_CALL_LOG). Fires `canReadCallLogChanged`. */
+    @JavascriptInterface
+    fun getCanReadCallLog() = _callLog.canRead
+
+    @JvmOverloads
+    @JavascriptInterface
+    fun requestCallLogPermission(showToastIfFailed: Boolean = true): Boolean
+    {
+        if (_callLog.canRead) return true
+        return requestRuntimePermission(android.Manifest.permission.READ_CALL_LOG, showToastIfFailed)
+    }
+
+    /** JSON `{ calls: [{ number, name, type, date, duration }] }`, the newest first. 403 without permission. */
+    @JvmOverloads
+    @JavascriptInterface
+    fun getCallLogURL(limit: Int = 0) =
+        getBridgeApiEndpointURL(BridgeServer.ENDPOINT_CALL_LOG, CallLogEndpoint.QUERY_LIMIT to limit.takeIf { it > 0 })
 
     // endregion
 

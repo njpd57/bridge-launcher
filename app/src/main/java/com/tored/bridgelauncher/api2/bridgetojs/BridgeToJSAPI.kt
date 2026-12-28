@@ -18,6 +18,7 @@ import com.tored.bridgelauncher.api2.bridgetojs.events.perms.CanReadCalendarChan
 import com.tored.bridgelauncher.api2.bridgetojs.events.perms.CanReadUsageStatsChangedEvent
 import com.tored.bridgelauncher.api2.bridgetojs.events.perms.CanReadContactsChangedEvent
 import com.tored.bridgelauncher.api2.bridgetojs.events.perms.CanCallPhoneChangedEvent
+import com.tored.bridgelauncher.api2.bridgetojs.events.perms.CanReadCallLogChangedEvent
 import com.tored.bridgelauncher.api2.bridgetojs.events.contacts.ContactsChangedEvent
 import com.tored.bridgelauncher.services.contacts.ContactsHolder
 import com.tored.bridgelauncher.api2.bridgetojs.events.media.MediaSessionChangedEvent
@@ -182,6 +183,7 @@ class BridgeToJSAPI(
             onCollect(canReadUsageStatsState) { CanReadUsageStatsChangedEvent(it) }
             onCollect(canReadContactsState) { CanReadContactsChangedEvent(it) }
             onCollect(canCallPhoneState) { CanCallPhoneChangedEvent(it) }
+            onCollect(canReadCallLogState) { CanReadCallLogChangedEvent(it) }
         }
 
         with(_systemUIMode)

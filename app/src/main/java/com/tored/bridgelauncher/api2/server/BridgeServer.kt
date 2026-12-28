@@ -16,7 +16,9 @@ import com.tored.bridgelauncher.api2.server.endpoints.ProfileAppIconsEndpoint
 import com.tored.bridgelauncher.api2.server.endpoints.ProfileAppsEndpoint
 import com.tored.bridgelauncher.api2.server.endpoints.ProxyEndpoint
 import com.tored.bridgelauncher.api2.server.endpoints.ContactsEndpoint
+import com.tored.bridgelauncher.services.calllog.CallLogHolder
 import com.tored.bridgelauncher.services.contacts.ContactsHolder
+import com.tored.bridgelauncher.api2.server.endpoints.CallLogEndpoint
 import com.tored.bridgelauncher.services.apps.ProfileAppsHolder
 import com.tored.bridgelauncher.api2.server.endpoints.IconPackContentEndpoint
 import com.tored.bridgelauncher.api2.server.endpoints.IconPacksEndpoint
@@ -68,6 +70,7 @@ class BridgeServer(
     private val _calendar: CalendarHolder,
     private val _usage: UsageStatsHolder,
     private val _contacts: ContactsHolder,
+    private val _callLog: CallLogHolder,
     private val _profileApps: ProfileAppsHolder,
 )
 {
@@ -97,6 +100,7 @@ class BridgeServer(
         ENDPOINT_APP_USAGE to AppUsageEndpoint(_usage),
         ENDPOINT_CONTACTS to ContactsEndpoint(_contacts),
         ENDPOINT_CONTACT_PHOTOS to ContactPhotosEndpoint(_contacts),
+        ENDPOINT_CALL_LOG to CallLogEndpoint(_callLog),
         ENDPOINT_PROFILE_APPS to ProfileAppsEndpoint(_profileApps),
         ENDPOINT_PROFILE_APP_ICONS to ProfileAppIconsEndpoint(_profileApps),
         ENDPOINT_PROXY to ProxyEndpoint(),
@@ -158,6 +162,7 @@ class BridgeServer(
         const val ENDPOINT_CALENDAR_EVENTS = "calendarevents"
         const val ENDPOINT_APP_USAGE = "appusage"
         const val ENDPOINT_CONTACTS = "contacts"
+        const val ENDPOINT_CALL_LOG = "calllog"
         const val ENDPOINT_CONTACT_PHOTOS = "contactphotos"
         const val ENDPOINT_PROFILE_APPS = "profileapps"
         const val ENDPOINT_PROFILE_APP_ICONS = "profileappicons"

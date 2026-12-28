@@ -55,6 +55,9 @@ class PermsHolder(
     private val _canReadContactsState = MutableStateFlow(isGranted(Manifest.permission.READ_CONTACTS))
     val canReadContactsState = _canReadContactsState.asStateFlow()
 
+    private val _canReadCallLogState = MutableStateFlow(isGranted(Manifest.permission.READ_CALL_LOG))
+    val canReadCallLogState = _canReadCallLogState.asStateFlow()
+
     private val _canCallPhoneState = MutableStateFlow(isGranted(Manifest.permission.CALL_PHONE))
     val canCallPhoneState = _canCallPhoneState.asStateFlow()
 
@@ -109,5 +112,6 @@ class PermsHolder(
         _canReadUsageStatsState.value = checkCanReadUsageStats()
         _canReadContactsState.value = isGranted(Manifest.permission.READ_CONTACTS)
         _canCallPhoneState.value = isGranted(Manifest.permission.CALL_PHONE)
+        _canReadCallLogState.value = isGranted(Manifest.permission.READ_CALL_LOG)
     }
 }
