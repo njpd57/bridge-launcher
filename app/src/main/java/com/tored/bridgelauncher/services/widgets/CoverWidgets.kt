@@ -31,6 +31,20 @@ object CoverWidgets
                 .collect { ControlsWidget().refresh(context) }
         }
 
+        scope.launch { services.notificationsHolder.changeEventFlow.collect { NotificationsWidget().refresh(context) } }
+        scope.launch { services.contactsHolder.changes.collect { FavoritesWidget().refresh(context) } }
+
+        // the text of notifications is hidden while locked
+        val lock = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_USER_PRESENT)
+        }
+        listen(context, lock) {
+            NotificationsWidget().refresh(context)
+            FavoritesWidget().refresh(context)
+        }
+
         var battery: Pair<Int, Boolean>? = null
         listen(context, IntentFilter(Intent.ACTION_BATTERY_CHANGED)) {
             val now = BatteryWidget.read(it)

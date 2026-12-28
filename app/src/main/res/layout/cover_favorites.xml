@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/cover_background"
+    android:clipToOutline="true">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/cover_linen" />
+
+<LinearLayout
+    android:id="@+id/cover_favorites_list"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingBottom="18dp">
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:background="@drawable/cover_bar_top">
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_vertical"
+    android:layout_marginLeft="16dp"
+    android:text="Favoritos"
+    android:textColor="#FFFFFF"
+    android:textSize="17sp"
+    android:textStyle="bold" />
+</FrameLayout>
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+<GridView
+    android:id="@+id/cover_list"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:numColumns="2" />
+<TextView
+    android:id="@+id/cover_empty"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:padding="28dp"
+    android:textColor="#D5D7DA"
+    android:textSize="16sp"
+    android:visibility="gone" />
+</FrameLayout>
+</LinearLayout>
+<LinearLayout
+    android:id="@+id/cover_confirm"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingLeft="20dp"
+    android:paddingRight="20dp"
+    android:paddingTop="44dp"
+    android:visibility="gone">
+<TextView
+    android:id="@+id/cover_confirm_name"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:maxLines="1"
+    android:textColor="#FFFFFF"
+    android:textSize="24sp"
+    android:gravity="center"
+    android:textStyle="bold" />
+<TextView
+    android:id="@+id/cover_confirm_number"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:maxLines="1"
+    android:textColor="#B9BDC2"
+    android:textSize="16sp"
+    android:gravity="center" />
+<ImageButton
+    android:id="@+id/cover_call"
+    android:layout_width="match_parent"
+    android:layout_height="62dp"
+    android:layout_marginTop="36dp"
+    android:background="@android:color/transparent"
+    android:contentDescription="Llamar"
+    android:padding="0dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/cover_call" />
+<ImageButton
+    android:id="@+id/cover_call_cancel"
+    android:layout_width="match_parent"
+    android:layout_height="62dp"
+    android:layout_marginTop="14dp"
+    android:background="@android:color/transparent"
+    android:contentDescription="Cancelar"
+    android:padding="0dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/cover_call_cancel" />
+</LinearLayout>
+</FrameLayout>

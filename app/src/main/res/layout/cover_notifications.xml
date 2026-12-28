@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/cover_background"
+    android:clipToOutline="true">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/cover_linen" />
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingBottom="18dp">
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:background="@drawable/cover_bar_top">
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_vertical"
+    android:layout_marginLeft="16dp"
+    android:text="Notificaciones"
+    android:textColor="#FFFFFF"
+    android:textSize="17sp"
+    android:textStyle="bold" />
+<ImageButton
+    android:id="@+id/cover_clear_all"
+    android:layout_width="104dp"
+    android:layout_height="34dp"
+    android:layout_gravity="end|center_vertical"
+    android:layout_marginRight="12dp"
+    android:background="@android:color/transparent"
+    android:contentDescription="Borrar todo"
+    android:padding="0dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/cover_clear_all" />
+</FrameLayout>
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+<ListView
+    android:id="@+id/cover_list"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:divider="@null"
+    android:dividerHeight="0dp" />
+<TextView
+    android:id="@+id/cover_empty"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:padding="28dp"
+    android:textColor="#D5D7DA"
+    android:textSize="16sp"
+    android:visibility="gone" />
+</FrameLayout>
+</LinearLayout>
+</FrameLayout>

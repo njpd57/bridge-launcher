@@ -289,6 +289,42 @@
         </receiver>
 
         <receiver
+            android:name=".services.widgets.NotificationsWidget"
+            android:exported="true"
+            android:label="@string/cover_notifications_label">
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cover_notifications" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+
+        </receiver>
+
+        <receiver
+            android:name=".services.widgets.FavoritesWidget"
+            android:exported="true"
+            android:label="@string/cover_favorites_label">
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cover_favorites" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+
+        </receiver>
+
+        <receiver
             android:name=".services.widgets.CoverWidgetActionReceiver"
             android:exported="false" />
 

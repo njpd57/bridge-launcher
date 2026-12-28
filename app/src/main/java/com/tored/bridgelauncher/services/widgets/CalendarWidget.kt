@@ -1,9 +1,7 @@
 package com.tored.bridgelauncher.services.widgets
 
 import android.content.Context
-import android.content.pm.ApplicationInfo
 import android.graphics.Color
-import android.provider.Settings
 import android.text.format.DateFormat
 import android.view.View
 import android.widget.RemoteViews
@@ -97,14 +95,6 @@ class CalendarWidget : CoverWidget()
     private fun parseColor(color: String?) =
         try { Color.parseColor(color ?: DEFAULT_COLOR) }
         catch (ex: IllegalArgumentException) { Color.parseColor(DEFAULT_COLOR) }
-
-    /**
-     * Made-up events, to check the layout without capturing the user's: debug
-     * builds only, with `settings put global bridge_cover_demo 1`.
-     */
-    private fun isDemo(context: Context) =
-        context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0 &&
-            Settings.Global.getInt(context.contentResolver, "bridge_cover_demo", 0) == 1
 
     private fun demo(): List<Event>
     {
